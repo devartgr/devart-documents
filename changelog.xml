@@ -4,6 +4,25 @@
     <changelog>
         <element>pkg_devartdocuments</element>
         <type>package</type>
+        <version>1.1.16</version>
+        <addition>
+            <item>Thin content plugin plg_content_devartdocumentsrating hosts DevArt Rating stars on document detail pages when Rating enable_documents is On.</item>
+            <item>Document detail dispatches onContentAfterDisplay for context com_devartdocuments.item (CommentsHostHelper).</item>
+        </addition>
+        <change>
+            <item>Empty Trash permanent delete notifies Rating hosts with context com_devartdocuments.item so rating rows can be purged.</item>
+        </change>
+        <note>
+            <item>Requires Joomla 6.0+ and PHP 8.3.0+.</item>
+            <item>Install and update only through pkg_devartdocuments.</item>
+            <item>Requires com_devartrating 1.0.37+ with enable_documents On to show stars. Soft dependency when Rating is missing.</item>
+            <item>Includes all 1.1.15 fixes.</item>
+        </note>
+    </changelog>
+
+    <changelog>
+        <element>pkg_devartdocuments</element>
+        <type>package</type>
         <version>1.1.15</version>
         <addition>
             <item>Empty Trash optional Also delete physical files (default off); removes unshared local storage files only; shared paths kept including leading-slash variants; leaf and intermediate symlinks under the storage root refused; Google Drive and URL never deleted remotely; reports deleted, skipped shared, failed, or none.</item>

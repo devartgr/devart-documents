@@ -4,6 +4,26 @@ All notable changes to DevArt Documents are documented in this file.
 
 The format is based on Keep a Changelog.
 
+## [1.1.16] - 2026-12-12
+
+Thin DevArt Rating host for document detail pages after 1.1.15 for Joomla 6 / PHP 8.3+. Stars appear only when Rating is installed and `enable_documents` is On. No changes to guest public-download cache policy.
+
+### Added
+
+- Content plugin **Content - DevArt Documents Rating** (`plg_content_devartdocumentsrating`): appends Rating stars on `view=document` when Rating `enable_documents` is On
+- Document detail `CommentsHostHelper` dispatches `onContentAfterDisplay` for context `com_devartdocuments.item` (detail only, not listings)
+
+### Changed
+
+- Empty Trash permanent delete notifies thin hosts with context `com_devartdocuments.item` so Rating can purge rows for deleted documents
+
+### Notes
+
+- Requires Joomla 6.0+ and PHP 8.3.0+
+- Install and update only through `pkg_devartdocuments`
+- Requires `com_devartrating` 1.0.37+; soft dependency when Rating is missing
+- Includes all 1.1.15 fixes
+
 ## [1.1.15] - 2026-12-08
 
 Local choose/upload/replace stays on the native Media **Select file** flow, plus optional physical-file deletion on Empty Trash, after 1.1.14 for Joomla 6 / PHP 8.3+. Empty Trash still keeps files unless the admin opts in. No changes to guest public-download cache policy.
