@@ -1,11 +1,11 @@
-# DevArt Documents for Joomla
+# DevArt Documents
 
 Professional document management package for Joomla 6, designed for municipalities, organizations, publishers, agencies, business websites, and high-traffic production environments.
 
 ![Joomla](https://img.shields.io/badge/Joomla-6.x-blue)
 ![PHP](https://img.shields.io/badge/PHP-8.3%2B-green)
-![Release](https://img.shields.io/badge/Version-1.1.16-orange)
-![License](https://img.shields.io/badge/License-GPLv3-red)
+![Release](https://img.shields.io/badge/Version-1.1.17-orange)
+![License](https://img.shields.io/badge/License-GPL--3.0--or--later-red)
 
 ---
 
@@ -29,6 +29,18 @@ DevArt Documents supports:
 The package includes a component, frontend module, content plugin, editor button, system integration plugin, filesystem plugin, and scheduled task plugin.
 
 ---
+
+## Version 1.1.17
+
+DevArt Documents 1.1.17 moves to GPL-3.0-or-later, points update metadata at the renamed GitHub repository `devart-documents`, and adds administrator dashboard hubs for GitHub, JED, and Demo after 1.1.16 for Joomla 6 / PHP 8.3+. No changes to guest public-download cache policy.
+
+### Version 1.1.17 Highlights
+
+- SPDX `GPL-3.0-or-later` and full GPL-3.0 license text in the package and every inner extension ZIP
+- Update / changelog / info URLs use `https://github.com/devartgr/devart-documents`
+- Dashboard hubs: GitHub, JED, Demo, plus a short support note
+
+See `CHANGELOG.md` for the full public changelog.
 
 ## Version 1.1.16
 
@@ -580,7 +592,7 @@ DevArt Documents uses the standard Joomla update system.
 
 Update server:
 
-`https://raw.githubusercontent.com/devartgr/joomla-devart-documents/main/update.xml`
+`https://raw.githubusercontent.com/devartgr/devart-documents/main/update.xml`
 
 Before updating a production website:
 
@@ -592,29 +604,19 @@ Before updating a production website:
 - Run **System → Maintenance → Database** and confirm no problems
 - Clear frontend and CDN caches when necessary
 
-Version 1.1.16 is a safe update from 1.1.15 and earlier 1.1.x / 1.0.1 releases. Always install or update with the full `pkg_devartdocuments` package ZIP. Prefer **1.1.16+** for DevArt Rating document-detail host; prefer **1.1.15+** for Media-only local Select file and optional Empty Trash physical-file delete; prefer **1.1.14+** for document file-picker / category storage-folder resolution, Media adapter real folder name, Settings `core.admin`, dangerous-extension blocking, Drive stream safety, session unlock on transfers, search eligibility before the 2000-ID cap, PDF extraction limits, backup round-trip limits, description HTML formatting, and large-site scan/index hardening; prefer **1.1.13+** for category-menu document SEF, progressive Search Index UI, Search show/hide, Settings Search UI, Greek site labels, and PDF indexing fallbacks; prefer **1.1.12+** for Documents list sorting and Folder scan name-order import; prefer **1.1.11+** for Documents list Trash UX, list limits, and Folder scan folder selector; prefer **1.1.10+** to clear the Maintenance → Database schema warning after 1.1.8 / 1.1.9; prefer **1.1.9+** when selecting existing filenames that contain spaces; prefer **1.1.8+** for the duplicate-alias save fix; prefer **1.1.7+** for security/Cloudflare hardening and search UX; prefer **1.1.6+** when Settings must persist on clean installs or with System Cache enabled.
+Version 1.1.17 is a safe update from 1.1.16 and earlier 1.1.x / 1.0.1 releases. Always install or update with the full `pkg_devartdocuments` package ZIP. Prefer **1.1.17+** for GPL-3.0-or-later packaging, renamed GitHub update URLs, and dashboard GitHub/JED/Demo hubs; prefer **1.1.16+** for DevArt Rating document-detail host; prefer **1.1.15+** for Media-only local Select file and optional Empty Trash physical-file delete; prefer **1.1.14+** for document file-picker / category storage-folder resolution, Media adapter real folder name, Settings `core.admin`, dangerous-extension blocking, Drive stream safety, session unlock on transfers, search eligibility before the 2000-ID cap, PDF extraction limits, backup round-trip limits, description HTML formatting, and large-site scan/index hardening; prefer **1.1.13+** for category-menu document SEF, progressive Search Index UI, Search show/hide, Settings Search UI, Greek site labels, and PDF indexing fallbacks; prefer **1.1.12+** for Documents list sorting and Folder scan name-order import; prefer **1.1.11+** for Documents list Trash UX, list limits, and Folder scan folder selector; prefer **1.1.10+** to clear the Maintenance → Database schema warning after 1.1.8 / 1.1.9; prefer **1.1.9+** when selecting existing filenames that contain spaces; prefer **1.1.8+** for the duplicate-alias save fix; prefer **1.1.7+** for security/Cloudflare hardening and search UX; prefer **1.1.6+** when Settings must persist on clean installs or with System Cache enabled.
 
 If the site uses Cloudflare Cache Everything, add Bypass Cache Rules (after broad cache rules) for `filter_search`, `task=document.open` / `task=document.download`, administrator, and preferably session Cookie — see README section Cloudflare Cache Everything. Purge public-cached downloads after ACL/unpublish changes.
 
 ---
 
-## Download
+## Latest package
 
-Latest release:
+GitHub release: https://github.com/devartgr/devart-documents/releases/tag/v1.1.17
 
-`pkg_devartdocuments_v1.1.16.zip`
+Package: `pkg_devartdocuments_v1.1.17.zip`
 
-GitHub releases:
-
-https://github.com/devartgr/joomla-devart-documents/releases
-
-Direct download:
-
-https://github.com/devartgr/joomla-devart-documents/releases/download/v1.1.16/pkg_devartdocuments_v1.1.16.zip
-
-SHA-256:
-
-`87b11302a973319ec28d589e0bd65723afc98fac91bf58f7128c3da754dd0bf6`
+SHA-256: `dfdb99a5a330227dd15ec414f2c6164cf44bb2ea1a1b2b82c54142601474466b`
 
 ---
 
@@ -622,7 +624,7 @@ SHA-256:
 
 Project repository:
 
-https://github.com/devartgr/joomla-devart-documents
+https://github.com/devartgr/devart-documents
 
 Website:
 
@@ -655,3 +657,6 @@ See `LICENSE.txt` for complete licensing information.
 **Kostas Stathopoulos — DevArt**
 
 Website: https://devart.gr
+
+> DevArt is not affiliated with or endorsed by the Joomla! Project or Open Source Matters, Inc.
+> Joomla! is a registered trademark of Open Source Matters, Inc.
