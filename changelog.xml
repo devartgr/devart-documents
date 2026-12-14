@@ -1,5 +1,26 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <changelogs>
+    <changelog>
+        <element>pkg_devartdocuments</element>
+        <type>package</type>
+        <version>1.1.17</version>
+        <addition>
+            <item>Administrator dashboard hubs for GitHub, JED and Demo (open in a new browser tab)</item>
+            <item>Dashboard note inviting ratings on JED and a star on GitHub</item>
+        </addition>
+        <change>
+            <item>First-party code licensed under GNU GPL version 3 or later (GPL-3.0-or-later)</item>
+            <item>Full GPL-3.0 license text shipped in the package ZIP and every inner extension ZIP</item>
+            <item>Public GitHub repository renamed from joomla-devart-documents to devart-documents; update server, changelog and info URLs use the new path</item>
+        </change>
+        <note>
+            <item>Requires Joomla 6.0+ and PHP 8.3+</item>
+            <item>Install or update using the full pkg_devartdocuments package only</item>
+            <item>Safe update from 1.1.16</item>
+            <item>Includes all 1.1.16 fixes</item>
+        </note>
+    </changelog>
+
 
     <changelog>
         <element>pkg_devartdocuments</element>
