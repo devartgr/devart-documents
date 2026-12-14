@@ -4,6 +4,28 @@ All notable changes to DevArt Documents are documented in this file.
 
 The format is based on Keep a Changelog.
 
+## [1.1.17] - 2026-12-14
+
+GPL-3.0-or-later packaging, GitHub repository rename, and administrator dashboard hubs after 1.1.16 for Joomla 6 / PHP 8.3+. No changes to guest public-download cache policy.
+
+### Added
+
+- Administrator dashboard hubs for **GitHub**, **JED**, and **Demo** (open in a new browser tab)
+- Dashboard note inviting ratings on JED and a star on GitHub
+
+### Changed
+
+- Relicensed first-party code to GNU GPL version 3 or later (`GPL-3.0-or-later`)
+- Ship the full GPL-3.0 license text in the repository, package ZIP, and every inner extension ZIP
+- Public GitHub repository renamed from `joomla-devart-documents` to `devart-documents`; update server, changelog, and info URLs use the new path
+
+### Notes
+
+- Requires Joomla 6.0+ and PHP 8.3+
+- Install and update only through `pkg_devartdocuments`
+- Safe update from 1.1.16
+- Includes all 1.1.16 fixes
+
 ## [1.1.16] - 2026-12-12
 
 Thin DevArt Rating host for document detail pages after 1.1.15 for Joomla 6 / PHP 8.3+. Stars appear only when Rating is installed and `enable_documents` is On. No changes to guest public-download cache policy.
