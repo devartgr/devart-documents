@@ -4,7 +4,7 @@ Professional document management package for Joomla 6, designed for municipaliti
 
 ![Joomla](https://img.shields.io/badge/Joomla-6.x-blue)
 ![PHP](https://img.shields.io/badge/PHP-8.3%2B-green)
-![Release](https://img.shields.io/badge/Version-1.1.17-orange)
+![Release](https://img.shields.io/badge/Version-1.2.0-orange)
 ![License](https://img.shields.io/badge/License-GPL--3.0--or--later-red)
 
 ---
@@ -26,9 +26,24 @@ DevArt Documents supports:
 - Media Manager filesystem adapter (document picker isolated from Local images)
 - Shared DevArt document card rendering
 
-The package includes a component, frontend module, content plugin, editor button, system integration plugin, filesystem plugin, and scheduled task plugin.
+The package includes a component, frontend module, content plugins (including thin Rating and Comments hosts), editor button, system integration plugin, filesystem plugin, and scheduled task plugin.
 
 ---
+
+## Version 1.2.0
+
+DevArt Documents 1.2.0 is a minor release after 1.1.17 for Joomla 6 / PHP 8.3+: audit hardening for public input and installer lifecycle, Drive picker / backup ACL, storage-protection guidance, frontend listing limits, and a thin DevArt Comments host on document detail. Soft dependency on `com_devartcomments` 1.2.0+. No OAuth scope change and no storage-architecture change. No changes to guest public-download cache policy.
+
+### Version 1.2.0 Highlights
+
+- Thin plugin **Content - DevArt Documents Comments** on document detail (`com_devartdocuments.item`), gated by Comments Settings `enable_documents`
+- Open/download and site id reads reject malformed / non-scalar ids with 404
+- Shared listing sanitization for `start` / `limit` / `limitstart` / `list[...]` with frontend max **200**
+- Drive picker and metadata backup export require `core.admin` (**behaviour change** for Managers)
+- Installer: no schema recreate on uninstall; package plugins force-enabled only on fresh install; Comments host enables only on fresh plugin install
+- Dashboard storage security: stronger alerts and copy-ready Nginx deny snippet with site base path
+
+See `CHANGELOG.md` for the full public changelog.
 
 ## Version 1.1.17
 
@@ -39,8 +54,6 @@ DevArt Documents 1.1.17 moves to GPL-3.0-or-later, points update metadata at the
 - SPDX `GPL-3.0-or-later` and full GPL-3.0 license text in the package and every inner extension ZIP
 - Update / changelog / info URLs use `https://github.com/devartgr/devart-documents`
 - Dashboard hubs: GitHub, JED, Demo, plus a short support note
-
-See `CHANGELOG.md` for the full public changelog.
 
 ## Version 1.1.16
 
@@ -604,7 +617,7 @@ Before updating a production website:
 - Run **System → Maintenance → Database** and confirm no problems
 - Clear frontend and CDN caches when necessary
 
-Version 1.1.17 is a safe update from 1.1.16 and earlier 1.1.x / 1.0.1 releases. Always install or update with the full `pkg_devartdocuments` package ZIP. Prefer **1.1.17+** for GPL-3.0-or-later packaging, renamed GitHub update URLs, and dashboard GitHub/JED/Demo hubs; prefer **1.1.16+** for DevArt Rating document-detail host; prefer **1.1.15+** for Media-only local Select file and optional Empty Trash physical-file delete; prefer **1.1.14+** for document file-picker / category storage-folder resolution, Media adapter real folder name, Settings `core.admin`, dangerous-extension blocking, Drive stream safety, session unlock on transfers, search eligibility before the 2000-ID cap, PDF extraction limits, backup round-trip limits, description HTML formatting, and large-site scan/index hardening; prefer **1.1.13+** for category-menu document SEF, progressive Search Index UI, Search show/hide, Settings Search UI, Greek site labels, and PDF indexing fallbacks; prefer **1.1.12+** for Documents list sorting and Folder scan name-order import; prefer **1.1.11+** for Documents list Trash UX, list limits, and Folder scan folder selector; prefer **1.1.10+** to clear the Maintenance → Database schema warning after 1.1.8 / 1.1.9; prefer **1.1.9+** when selecting existing filenames that contain spaces; prefer **1.1.8+** for the duplicate-alias save fix; prefer **1.1.7+** for security/Cloudflare hardening and search UX; prefer **1.1.6+** when Settings must persist on clean installs or with System Cache enabled.
+Version 1.2.0 is a safe update from 1.1.17 and earlier 1.1.x / 1.0.1 releases (including interim 1.1.18 / 1.1.19 development builds). Always install or update with the full `pkg_devartdocuments` package ZIP. Prefer **1.2.0+** for audit hardening plus the thin DevArt Comments host on document detail (`com_devartcomments` 1.2.0+ / `enable_documents`), scalar open/download id, listing array pagination with frontend max 200, Drive picker / backup `core.admin`, installer uninstall/update guards, search.security 405, and storage dashboard Nginx guidance; prefer **1.1.17+** for GPL-3.0-or-later packaging, renamed GitHub update URLs, and dashboard GitHub/JED/Demo hubs; prefer **1.1.16+** for DevArt Rating document-detail host; prefer **1.1.15+** for Media-only local Select file and optional Empty Trash physical-file delete; prefer **1.1.14+** for document file-picker / category storage-folder resolution, Media adapter real folder name, Settings `core.admin`, dangerous-extension blocking, Drive stream safety, session unlock on transfers, search eligibility before the 2000-ID cap, PDF extraction limits, backup round-trip limits, description HTML formatting, and large-site scan/index hardening; prefer **1.1.13+** for category-menu document SEF, progressive Search Index UI, Search show/hide, Settings Search UI, Greek site labels, and PDF indexing fallbacks; prefer **1.1.12+** for Documents list sorting and Folder scan name-order import; prefer **1.1.11+** for Documents list Trash UX, list limits, and Folder scan folder selector; prefer **1.1.10+** to clear the Maintenance → Database schema warning after 1.1.8 / 1.1.9; prefer **1.1.9+** when selecting existing filenames that contain spaces; prefer **1.1.8+** for the duplicate-alias save fix; prefer **1.1.7+** for security/Cloudflare hardening and search UX; prefer **1.1.6+** when Settings must persist on clean installs or with System Cache enabled.
 
 If the site uses Cloudflare Cache Everything, add Bypass Cache Rules (after broad cache rules) for `filter_search`, `task=document.open` / `task=document.download`, administrator, and preferably session Cookie — see README section Cloudflare Cache Everything. Purge public-cached downloads after ACL/unpublish changes.
 
@@ -612,11 +625,11 @@ If the site uses Cloudflare Cache Everything, add Bypass Cache Rules (after broa
 
 ## Latest package
 
-GitHub release: https://github.com/devartgr/devart-documents/releases/tag/v1.1.17
+GitHub release: https://github.com/devartgr/devart-documents/releases/tag/v1.2.0
 
-Package: `pkg_devartdocuments_v1.1.17.zip`
+Package: `pkg_devartdocuments_v1.2.0.zip`
 
-SHA-256: `dfdb99a5a330227dd15ec414f2c6164cf44bb2ea1a1b2b82c54142601474466b`
+SHA-256: `20001ebb3e13600e3233e934ebf56af4f329823e6041bdc70f0f305051df1caa`
 
 ---
 

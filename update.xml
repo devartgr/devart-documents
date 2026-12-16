@@ -6,12 +6,12 @@
         <element>pkg_devartdocuments</element>
         <type>package</type>
         <client>site</client>
-        <version>1.1.17</version>
+        <version>1.2.0</version>
         <infourl title="DevArt Documents">https://github.com/devartgr/devart-documents</infourl>
         <downloads>
-            <downloadurl type="full" format="zip">https://github.com/devartgr/devart-documents/releases/download/v1.1.17/pkg_devartdocuments_v1.1.17.zip</downloadurl>
+            <downloadurl type="full" format="zip">https://github.com/devartgr/devart-documents/releases/download/v1.2.0/pkg_devartdocuments_v1.2.0.zip</downloadurl>
         </downloads>
-        <sha256>dfdb99a5a330227dd15ec414f2c6164cf44bb2ea1a1b2b82c54142601474466b</sha256>
+        <sha256>20001ebb3e13600e3233e934ebf56af4f329823e6041bdc70f0f305051df1caa</sha256>
         <tags>
             <tag>stable</tag>
         </tags>

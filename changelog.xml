@@ -3,6 +3,47 @@
     <changelog>
         <element>pkg_devartdocuments</element>
         <type>package</type>
+        <version>1.2.0</version>
+        <addition>
+            <item>Thin content plugin plg_content_devartdocumentscomments hosts DevArt Comments on document detail pages (context com_devartdocuments.item)</item>
+            <item>Panel gated by Comments Settings enable_documents; soft-fail when com_devartcomments is absent</item>
+            <item>Shared RequestScalars helpers for safe public id / pagination / list parameter handling</item>
+            <item>Frontend listing maximum of 200 documents per page for category and tag listings, including session limits</item>
+        </addition>
+        <security>
+            <item>Open/download reject non-scalar id (for example id[]) with 404 instead of casting arrays to document 1</item>
+            <item>Site document/category/tag/search id reads use raw request input via RequestScalars so cmd filtering cannot rewrite malformed ids</item>
+            <item>Google Drive picker token requires core.admin; picker UI hidden and Drive file pick rejected without that privilege</item>
+            <item>Metadata backup export requires core.admin (behaviour change for Managers; matches import)</item>
+            <item>Backup import sanitizes category storage folder paths</item>
+        </security>
+        <fix>
+            <item>Category listing no longer fatals on array start/limit/limitstart parameters</item>
+            <item>Category and tag listings share request sanitization for start/limit/limitstart/list parameters; invalid limits use the site default, never unlimited</item>
+            <item>Tag and document views apply the same strict id validation as open/download</item>
+            <item>Session list.limit is written only when list state already exists so plain limit query changes remain effective</item>
+            <item>Component installer skips schema recreation on uninstall</item>
+            <item>Package installer enables plugins and filesystem ordering only on fresh install</item>
+            <item>Comments host plugin enables only on fresh plugin install</item>
+            <item>GET search.security returns HTTP 405 with Allow POST and no-store on the wire</item>
+        </fix>
+        <change>
+            <item>Dashboard storage security shows stronger danger/unknown alerts and a Nginx deny snippet that includes the site base path</item>
+            <item>Storage direct-URL probe only uses samples up to 64 KB, otherwise index.html</item>
+        </change>
+        <note>
+            <item>Requires Joomla 6.0+ and PHP 8.3+</item>
+            <item>Install or update using the full pkg_devartdocuments package only</item>
+            <item>Safe update from 1.1.17 (and from interim 1.1.18 / 1.1.19 development builds)</item>
+            <item>Includes all 1.1.17 fixes</item>
+            <item>Comments panel requires com_devartcomments 1.2.0+ with enable_documents On (Comments owns that flag; keep Off until pair-QA)</item>
+            <item>Deferred: Drive OAuth scope redesign, listing FPC CSRF hardening, filesort index without large-DB evidence, storage outside webroot</item>
+        </note>
+    </changelog>
+
+    <changelog>
+        <element>pkg_devartdocuments</element>
+        <type>package</type>
         <version>1.1.17</version>
         <addition>
             <item>Administrator dashboard hubs for GitHub, JED and Demo (open in a new browser tab)</item>
@@ -20,7 +61,6 @@
             <item>Includes all 1.1.16 fixes</item>
         </note>
     </changelog>
-
 
     <changelog>
         <element>pkg_devartdocuments</element>

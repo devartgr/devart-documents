@@ -4,6 +4,50 @@ All notable changes to DevArt Documents are documented in this file.
 
 The format is based on Keep a Changelog.
 
+## [1.2.0] - 2026-12-16
+
+Minor release after 1.1.17 for Joomla 6 / PHP 8.3+: audit hardening for public input and installer lifecycle, Drive picker / backup ACL, storage-protection guidance, frontend listing limits, and a thin DevArt Comments host on document detail. No OAuth scope change and no storage-architecture change. No changes to guest public-download cache policy.
+
+### Added
+
+- Content plugin **Content - DevArt Documents Comments** (`plg_content_devartdocumentscomments`): appends the Comments panel on `view=document` when Comments Settings `enable_documents` is On (soft dependency on `com_devartcomments` 1.2.0+)
+- Empty Trash / permanent delete notifies hosts with context `com_devartdocuments.item`; the Comments host purges related comments when Comments is installed
+- Shared `RequestScalars` helpers for safe public `id` / pagination / `list[...]` handling
+- Frontend listing maximum of **200** documents per page (category and tag), including session-stored limits
+
+### Security
+
+- Document open/download reject non-scalar `id` values (e.g. `id[]`) with 404 instead of casting arrays to document 1
+- Site document/category/tag/search id reads use raw request values via `RequestScalars` so the default `cmd` filter cannot rewrite malformed ids (e.g. `id[]`, `1/2`, `1,2`) into another item
+- Google Drive picker token endpoints require `core.admin` (was `core.create`); picker UI hidden without that privilege; save rejects `google_drive_selected_file` without `core.admin`
+- Metadata backup export requires `core.admin` (was `core.manage`), matching import — **behaviour change** for Managers
+- Backup import sanitizes category `devart_storage_folder` paths (strips `..` and unsafe segments)
+
+### Fixed
+
+- Category listing no longer fatals on array `start` / `limit` / `limitstart` query parameters
+- Category and tag listings share request sanitization for `start` / `limit` / `limitstart` / `list[...]` (drops non-scalar / unknown keys; invalid / zero / negative limit uses the site default, never unlimited)
+- Tag and document views apply the same strict id validation as open/download
+- Changing `?limit=` in the same session no longer sticks on an empty session `list` state (write `list.limit` only when list state already exists)
+- Component installer skips schema recreation on uninstall
+- Package installer enables plugins and sets filesystem ordering only on fresh install (not on every update)
+- Comments host plugin enables only on fresh plugin install (updates preserve administrator enabled/disabled choice)
+- GET `task=search.security` returns HTTP 405 with `Allow: POST` and no-store headers on the wire
+
+### Changed
+
+- Dashboard storage security: stronger danger/unknown alerts, Nginx deny snippet includes `Uri::root(true)` for subdirectory installs, probe only uses samples ≤64 KB (else `index.html`)
+
+### Notes
+
+- Requires Joomla 6.0+ and PHP 8.3+
+- Install and update only through `pkg_devartdocuments`
+- Safe update from 1.1.17 (and from any interim 1.1.18 / 1.1.19 development builds)
+- Includes all 1.1.17 fixes
+- Comments panel requires `com_devartcomments` 1.2.0+ with `enable_documents` On; keep Off until pair-QA; soft-fail when Comments is missing
+- Deferred: Drive OAuth scope redesign (reconnect QA), Cloudflare listing FPC (DD-05), filesort index without large-DB evidence (DD-06), storage outside webroot
+- Ops: Nginx/LiteSpeed sites must deny the storage folder at the server; `.htaccess` alone is not enough
+
 ## [1.1.17] - 2026-12-14
 
 GPL-3.0-or-later packaging, GitHub repository rename, and administrator dashboard hubs after 1.1.16 for Joomla 6 / PHP 8.3+. No changes to guest public-download cache policy.
